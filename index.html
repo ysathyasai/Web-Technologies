@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<!-- =====================================================
+     HTML COMPLETE MASTER FILE – ECET / DIPLOMA
+     Covers 100+ tags, attributes, forms, events
+===================================================== -->
+
+<html lang="en">
+
+<head>
+    <!-- ---------- BASIC META TAGS ---------- -->
+    <title>HTML Complete Master Program</title>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="HTML ECET Complete Coverage">
+    <meta name="keywords" content="HTML, ECET, Tags, Attributes">
+    <meta name="author" content="Student">
+    <meta http-equiv="refresh" content="600">
+
+    <!-- ---------- BASE TAG ---------- -->
+    <base href="https://example.com/" target="_blank">
+
+    <!-- ---------- SCRIPT FOR EVENTS ---------- -->
+    <script>
+        function submitForm() {
+            alert("Form Submitted");
+            return false;
+        }
+        function resetForm() {
+            alert("Form Reset");
+        }
+        function clickMsg() {
+            alert("Button Clicked");
+        }
+        function mouseIn() {
+            document.getElementById("mouseBox").innerHTML = "Mouse Over";
+        }
+        function mouseOut() {
+            document.getElementById("mouseBox").innerHTML = "Mouse Out";
+        }
+    </script>
+</head>
+
+<body bgcolor="lightyellow" text="black" link="blue" vlink="purple" alink="red">
+
+
+<!----
+==================== body TAG ATTRIBUTES ====================
+
+1) GLOBAL ATTRIBUTES (Valid for all HTML elements)
+--------------------------------------------------
+id              : Unique identifier for the element
+class           : Used for CSS styling and JS selection
+style           : Inline CSS styles (not recommended for large projects)
+title           : Tooltip text on hover
+hidden          : Hides the element
+lang            : Language of the content (e.g., en, en-IN)
+dir             : Text direction (ltr | rtl)
+tabindex        : Keyboard navigation order
+contenteditable : Makes content editable
+data-*          : Custom data attributes for JS
+
+Example:
+<body id="main" class="dark" lang="en" data-user="admin">
+
+--------------------------------------------------
+
+2) EVENT HANDLER ATTRIBUTES (JavaScript related)
+------------------------------------------------
+onload          : Executes when page loads
+onunload        : Executes when page unloads
+onclick         : Mouse click
+ondblclick      : Double click
+onmouseover     : Mouse enters element
+onmouseout      : Mouse leaves element
+onkeydown       : Key pressed
+onkeyup         : Key released
+onresize        : Window resized
+
+Example:
+<body onload="init()" onkeydown="handleKey(event)">
+
+--------------------------------------------------
+
+3) DEPRECATED ATTRIBUTES (HTML4 – DO NOT USE IN HTML5)
+------------------------------------------------------
+bgcolor         : Page background color
+background      : Background image
+text            : Text color
+link            : Unvisited link color
+vlink           : Visited link color
+alink           : Active link color
+
+Example (INVALID HTML5):
+<body bgcolor="black" text="white">
+
+--------------------------------------------------
+
+4) MODERN BEST PRACTICE
+--------------------------------------------------
+• Use CSS for styling
+• Use JavaScript files for logic
+• Keep <body> clean and semantic
+
+Example:
+<body class="theme-dark">
+
+==================================================
+-->
+
+
+<!-- =====================================================
+     TEXT, ALIGNMENT & FORMATTING TAGS
+===================================================== -->
+
+<center>
+    <h1 id="mainTitle">HTML COMPLETE ECET MASTER FILE</h1>
+</center>
+
+<p align="justify"> <!---Just the align--->
+    <b>Bold</b>,
+    <strong>Strong</strong>,
+    <i>Italic</i>,
+    <em>Emphasis</em>,
+    <emp>Italic</emp>,
+    <u>Underline</u>,
+    <mark>Mark</mark>,
+    <small>Small</small>,
+    <big>Big</big>,
+    <strike>Strike</strike>,
+    <s>Strike (s)</s>,
+    <del>Deleted</del>,
+    <ins>Inserted</ins>,
+    H<sub>2</sub>O,
+    10<sup>2</sup>
+    <center>Center</center> 
+    <code>Code</code> 
+    <ins datetime="2026-01-12" cite="editorial-update"> Updated section </ins>
+</p>
+
+<hr width="80%" size="3" color="red">
+
+
+
+<!-- ---------- KEYBOARD INPUT ---------- -->
+Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to Copy
+
+<!-- ---------- PREFORMATTED ---------- -->
+<pre>
+Preformatted text
+Spaces and line breaks preserved
+</pre>
+
+<blockquote cite="https://example.com">Blockquote text</blockquote>
+<q>Inline Quote</q>
+<cite>Citation</cite>
+<abbr title="Hyper Text Markup Language">HTML</abbr>
+
+<hr>
+
+<!-- =====================================================
+     FONT & MARQUEE (DEPRECATED – ECET ACCEPTED)
+===================================================== -->
+
+<font face="Arial" size="4" color="blue">
+    Font Tag Example
+</font>
+
+<!--
+<font> TAG (Deprecated)
+
+Purpose:
+Used to change text color, size, and font face (HTML4).
+
+Attributes:
+color : Sets text color (name / hex)
+size  : Sets text size (1–7, default 3)
+face  : Sets font family
+
+Example:
+<font color="red" size="4" face="Arial">Text</font>
+
+Note:
+<font> is obsolete in HTML5.
+Use CSS instead.
+-->
+
+<marquee behavior="alternate" direction="right" scrollamount="5">
+    Marquee Text Example
+</marquee>
+
+<!--
+<marquee> TAG ATTRIBUTES (Deprecated)
+
+direction : left | right | up | down
+behavior  : scroll | slide | alternate
+scrollamount : Speed of movement
+scrolldelay   : Delay between movements (ms)
+loop      : Number of repetitions
+bgcolor   : Background color
+width     : Width of marquee
+height    : Height of marquee
+
+Note:
+<marquee> is obsolete in HTML5.
+Use CSS animations instead.
+-->
+
+<hr>
+
+<!-- =====================================================
+     LINKS & IMAGES
+===================================================== -->
+
+<a href="https://google.com" title="Google Link">Visit Google</a>
+
+<br><br>
+
+<img src="https://en.wikipedia.org/wiki/File:Image_created_with_a_mobile_phone.png"
+     alt="Sample Image"
+     width="150"
+     height="150"
+     border="2">
+
+<hr>
+
+<!-- =====================================================
+     LIST TAGS
+===================================================== -->
+
+<ul type="square">
+    <li value="1">HTML</li>
+    <li value="2">CSS</li>
+</ul>
+
+<ul type="disk<!-- default (•)-->">
+    <li value="1">HTML</li>
+    <li value="2">CSS</li>
+</ul>
+
+<ul type="circle">
+    <li value="1">HTML</li>
+    <li value="2">CSS</li>
+</ul>
+
+<ol type="A" start="3" reversed>
+    <li>JS</li>
+    <li>PHP</li>
+</ol>
+
+<dl>
+    <dt>HTML</dt>
+    <dd>Markup Language</dd>
+</dl>
+
+<hr>
+
+<!-- =====================================================
+     TABLE WITH ATTRIBUTES
+===================================================== -->
+
+<table border="1" border-color="blue" cellpadding="10" cellspacing="5"<!-- height --> width="80%" align="center"<!-- left, right, center --> valign="top"<!-- top, bottom, middle -->>
+    <caption align="top">Student Table</caption>
+
+    <tr bgcolor="lightblue">
+        <th colspan="2">Details</th>
+    </tr>
+
+    <tr>
+        <td rowspan="2">Name</td>
+        <td>Sathya</td>
+    </tr>
+
+    <tr>
+        <td>AI & ML</td>
+    </tr>
+</table>
+
+<hr>
+
+<!-- =====================================================
+     TEXT PROPERTIES
+===================================================== -->
+
+<!--
+color:
+Sets the text color
+-->
+<p style="color: blue;">
+    This text demonstrates color
+</p>
+
+<!--
+text-align:
+Aligns text horizontally (left | right | center | justify)
+-->
+<p style="text-align: center;">
+    This text demonstrates text-align
+</p>
+
+<!--
+text-decoration:
+Adds decoration to text (underline | overline | line-through)
+-->
+<p style="text-decoration: underline;">
+    This text demonstrates text-decoration
+</p>
+
+<!--
+text-transform:
+Controls text case (uppercase | lowercase | capitalize)
+-->
+<p style="text-transform: uppercase;">
+    This text demonstrates text-transform
+</p>
+
+<!--
+line-height:
+Sets space between lines of text
+-->
+<p style="line-height: 1.8;">
+    This text demonstrates line-height<br>
+    Second line
+</p>
+
+<!-- =====================================================
+     FONT PROPERTIES
+===================================================== -->
+
+<!--
+font-family:
+Specifies the font type
+-->
+<p style="font-family: Arial;">
+    This text demonstrates font-family
+</p>
+
+<!--
+font-size:
+Sets the size of the text
+-->
+<p style="font-size: 20px;">
+    This text demonstrates font-size
+</p>
+
+<!--
+font-style:
+Defines font style (normal | italic | oblique)
+-->
+<p style="font-style: italic;">
+    This text demonstrates font-style
+</p>
+
+<!--
+font-weight:
+Sets text thickness (normal | bold | 100–900)
+-->
+<p style="font-weight: bold;">
+    This text demonstrates font-weight
+</p>
+
+<!-- =====================================================
+     GENERAL DIVISION / BOX MODEL
+===================================================== -->
+
+<!--
+margin:
+Space outside the element
+border:
+Border around the element
+padding:
+Space inside the element
+-->
+<div style="margin: 20px; border: 2px solid black; padding: 15px;">
+    This div demonstrates margin, border, and padding
+</div>
+
+<!--
+content:
+Used with pseudo-elements (::before / ::after)
+(Note: cannot be demonstrated inline)
+-->
+<p>
+    content property is used with ::before and ::after pseudo-elements
+</p>
+
+<!-- =====================================================
+     BACKGROUND PROPERTIES
+===================================================== -->
+
+<!--
+background-color:
+Sets background color
+-->
+<div style="background-color: lightblue;">
+    Background color example
+</div>
+
+<!--
+background-image:
+Adds image as background
+background-repeat:
+Controls image repetition
+background-position:
+Sets image position
+background-size:
+Controls image size (cover | contain | auto)
+-->
+<div style="
+    background-image: url('https://via.placeholder.com/150');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 150px;
+">
+    Background image example
+</div>
+       <br>
+
+
+<!-- =====================================================
+     FORMS – GET & POST + FIELDSET & LEGEND
+===================================================== -->
+
+<form name="form" method="get" onsubmit="return submitForm()" onreset="resetForm()">
+    <fieldset>
+        <legend>GET Form</legend>
+
+        Name:
+        <input type="text" name="name" placeholder="Enter name"
+               required onchange="alert('Name changed')"><br><br>
+
+        <input type="submit">
+        <input type="reset">
+    </fieldset>
+</form>
+
+<br>
+
+<form method="post">
+    <fieldset>
+        <legend>POST Form</legend>
+
+        Password:
+        <input type="password"><br><br>
+
+        Gender:
+        <input type="radio" name="g">Male
+        <input type="radio" name="g">Female<br><br>
+
+        Languages:
+        <input type="checkbox">C
+        <input type="checkbox">Java<br><br>
+
+        Course:
+        <select size="2" multiple>
+            <option selected>AI</option>
+            <option>ML</option>
+        </select><br><br>
+
+        <textarea rows="3" cols="25">Comments</textarea><br><br>
+
+        <button onclick="clickMsg()">Click</button>
+    </fieldset>
+</form>
+
+<hr>
+     
+
+     <form>
+  <input type="text" placeholder="Text"><br>
+  <form>
+       
+  <textarea name="message" rows="4" cols="30" placeholder="Enter your message">
+  </textarea>
+</form>
+
+<!--
+<textarea> TAG ATTRIBUTES
+
+name        : Name used to submit data
+rows        : Number of visible text lines
+cols        : Width of textarea
+placeholder : Hint text
+maxlength   : Maximum characters allowed
+readonly    : Makes textarea read-only
+disabled    : Disables input
+required    : Mandatory field
+autofocus   : Focus on page load
+wrap        : soft | hard (text wrapping)
+
+Note:
+<textarea> is used for multi-line text input.
+-->
+  <input type="password" placeholder="Password"><br>
+  <input type="email" placeholder="Email"><br>
+  <input type="number" placeholder="Number"><br>
+  <input type="tel" placeholder="Phone"><br>
+  <input type="url" placeholder="Website"><br>
+  <input type="search" placeholder="Search"><br>
+
+  <input type="radio" name="gender"> Male
+  <input type="radio" name="gender"> Female<br>
+
+  <input type="checkbox"> Accept Terms<br>
+
+  <input type="date"><br>
+  <input type="time"><br>
+  <input type="datetime-local"><br>
+  <input type="month"><br>
+  <input type="week"><br>
+
+  <input type="color"><br>
+  <input type="range"><br>
+  <input type="file"><br>
+
+  <input type="hidden" value="123"><br>
+
+  <input type="submit" value="Submit">
+  <input type="reset">
+  <input type="button" value="Button">
+</form>
+
+<!-- <form action="submit.php" method="post">
+  <label>Username:</label>
+  <input type="text" name="username"><br>
+
+  <label>Password:</label>
+  <input type="password" name="password"><br>
+
+  <input type="submit" value="Login">
+</form>
+
+FORM TAGS
+
+<form>     : Defines the form container
+<input>    : Accepts user input
+<label>    : Label for form controls
+<textarea> : Multi-line text input
+<select>   : Drop-down list
+<option>   : Options inside select
+<button>   : Clickable button
+<fieldset> : Groups related fields
+<legend>   : Caption for fieldset
+
+Note:
+Form tags are used to collect and submit user input to the server.
+-->
+
+<!-- =====================================================
+     EVENTS – MOUSE
+===================================================== -->
+
+<div id="mouseBox"
+     onmouseover="mouseIn()"
+     onmouseout="mouseOut()"
+     style="width:200px;height:40px;border:1px solid black;text-align:center;">
+    Mouse Event Box
+</div>
+
+<hr>
+
+<address>
+  Written by John Doe<br>
+  Email: john@example.com<br>
+  Hyderabad, India
+</address>
+
+<!--
+<address> TAG ATTRIBUTES
+
+Global attributes supported:
+id        : Unique identifier
+class     : CSS class
+style     : Inline CSS
+title     : Tooltip text
+lang      : Language of content
+dir       : Text direction (ltr | rtl)
+hidden    : Hides the element
+
+Note:
+<address> is a semantic tag used for contact information
+(author, owner, organization). It does NOT support
+any special attributes of its own.
+-->
+
+<!-- =====================================================
+     DIV & SPAN WITH ATTRIBUTES
+===================================================== -->
+
+<div style="border:2px solid black; padding:10px; background-color:lightcyan;">
+    DIV Block Element
+</div>
+
+<span style="color:red; font-weight:bold;">
+    SPAN Inline Element
+</span>
+
+<hr>
+
+<!-- =====================================================
+     SEMANTIC HTML5 TAGS
+===================================================== -->
+
+<header>Header</header>
+<nav>Navigation</nav>
+<section>Section</section>
+<article>Article</article>
+<aside>Aside</aside>
+<main>Main</main>
+<footer>Footer</footer>
+
+<hr>
+
+<!-- =====================================================
+     MEDIA & EMBED TAGS
+===================================================== -->
+
+<audio controls muted loop></audio>
+<video controls width="200"></video>
+
+<iframe src="https://example.com" width="300" height="150"></iframe>
+<embed src="sample.pdf" width="200" height="100">
+<object></object>
+<param>
+
+<hr>
+
+<!-- =====================================================
+     SCRIPTING & MISC
+===================================================== -->
+
+<script></script>
+<noscript>No Script Support</noscript>
+
+<address>
+    Written by Student<br>
+    India
+</address>
+
+<time datetime="2026-01-01">Jan 1, 2026</time><br>
+<progress value="70" max="100"></progress>
+<meter value="0.6"></meter>
+
+<!-- =====================================================
+     ADVANCED / OFTEN-MISSED HTML TAGS (NOW COVERED)
+===================================================== -->
+
+<hr>
+<h2>Advanced & Special HTML Tags</h2>
+
+<!-- CODE REPRESENTATION -->
+<p>Code Example: <code>printf("Hello World");</code></p>
+<p>Sample Output: <samp>Hello World</samp></p>
+<p>Variable: <var>x</var> = 10</p>
+
+<!-- OUTPUT TAG -->
+<form oninput="result.value=parseInt(a.value)+parseInt(b.value)">
+    <input type="number" id="a" value="5">
+    +
+    <input type="number" id="b" value="3">
+    =
+    <output name="result"></output>
+</form>
+
+<hr>
+
+<!-- DATALIST & OPTGROUP -->
+<form>
+    Choose Browser:
+    <input list="browsers">
+    <datalist id="browsers">
+        <option value="Chrome">
+        <option value="Firefox">
+        <option value="Edge">
+    </datalist>
+</form>
+
+<select>
+    <optgroup label="Programming">
+        <option>C</option>
+        <option>Java</option>
+    </optgroup>
+    <optgroup label="Web">
+        <option>HTML</option>
+        <option>CSS</option>
+    </optgroup>
+</select>
+
+<hr>
+
+<!-- DETAILS & SUMMARY -->
+<details>
+    <summary>Click to Expand</summary>
+    This content is hidden until expanded.
+</details>
+
+<hr>
+
+<!-- CANVAS -->
+<canvas width="200" height="100" style="border:1px solid black;">
+    Canvas not supported
+</canvas>
+
+<hr>
+
+<!-- RUBY ANNOTATION -->
+<ruby>
+    漢 <rt>Kan</rt>
+    字 <rt>Ji</rt>
+</ruby>
+
+<hr>
+
+<!-- BIDIRECTIONAL TEXT -->
+<p><bdi>UserName</bdi>: Value</p>
+<p><bdo dir="rtl">This text is right-to-left</bdo></p>
+
+<hr>
+
+<!-- DATA TAG -->
+<p>Product Price: <data value="499">₹499</data></p>
+
+</body>
+</html>

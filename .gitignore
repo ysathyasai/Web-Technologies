@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# PHP runtime
+*.log
+*.tmp
+*.cache
+/vendor/
+
+# User uploads
+uploads/
+
+# Environment / secrets
+.env

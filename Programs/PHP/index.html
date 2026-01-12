@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Student Registration</title>
+  <script src="script.js"></script>
+</head>
+
+<body bgcolor="pink">
+
+  <h1>Student Registration Form</h1>
+
+  <form id="regForm" action="index.php" method="post" enctype="multipart/form-data">
+
+    Roll no: &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp
+    <input type="text" id="Rollno" name="a"><br>
+    Student name:
+    <input type="text" maxlength="8" size="8" placeholder="Firstname" id="firstn" name="b"> -
+    <input type="text" placeholder="Lastname" id="lastn" maxlength="8" size="8" name="c"><br>
+
+    Father's name:
+    <input type="text" id="fname" name="d"><br>
+
+    Date of birth: &nbsp &nbsp
+    <input type="date" name="e"><br>
+
+    Mobile no: &nbsp &nbsp &nbsp &nbsp
+    <input type="text" value="+91" style="width:30px" readonly> -
+    <input type="number" id="mobile" name="f"><br>
+
+    Email id: &nbsp &nbsp &nbsp &nbsp &nbsp
+    <input type="email" id="mail" name="g"><br>
+
+    Password: &nbsp &nbsp &nbsp &nbsp
+    <input type="password" id="psswrd" name="h"><br>
+
+    Gender:
+    <input type="radio" name="i" value="Male"> Male
+    <input type="radio" name="i" value="Female"> Female<br>
+
+    Department:
+    <input type="checkbox" name="j[]" value="CSE"> CSE
+    <input type="checkbox" name="j[]" value="IT"> IT
+    <input type="checkbox" name="j[]" value="ECE"> ECE
+    <input type="checkbox" name="j[]" value="CIVIL"> CIVIL
+    <input type="checkbox" name="j[]" value="MECH"> Mech<br>
+
+    Course: &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp
+    <select name="k">
+      <option value="Java" selected>Java</option>
+    </select><br>
+
+    Student photo:
+    <input type="file" name="photo" accept="image/*"><br>
+
+    City: &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp
+    <input type="text" id="city" name="l"><br>
+
+    Address: &nbsp &nbsp &nbsp &nbsp &nbsp
+    <textarea id="add" name="m"></textarea><br>
+
+<center>
+    <input type="submit" value="Register">
+</center>
+  </form>
+
+</body>
+</html>
