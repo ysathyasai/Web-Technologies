@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>HellO</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="demo.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linking CSS and JavaScript</title>
+    <link rel="stylesheet" href="linked-lesson.css">
+    <script src="linked-lesson.js" defer></script>
 </head>
 <body>
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple App</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <p>hello</p>
+    <main>
+        <h1>Linking CSS and JavaScript</h1>
+        <p>A relative link loads the stylesheet. A deferred script waits for the HTML to be parsed, then connects the button.</p>
+        <section id="linked-preview" class="preview" aria-label="Style preview">
+            <button id="highlight-button" type="button" aria-pressed="false">Toggle highlight</button>
+            <p id="linked-status" role="status">Highlight is off.</p>
+        </section>
+    </main>
 </body>
 </html>
