@@ -1,14 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>a
-        var a = prompt("Enter first number:");
-        var b = prompt("Enter second number:");
-        var sum = Number(a) + Number(b);
-        document.write("Sum is"+sum);
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adding Prompt Responses</title>
 </head>
 <body>
+    <h1>Adding Prompt Responses</h1>
+    <p>A prompt returns text. Try entering 2 and 3: joining the text gives 23, but converting both values with
+        <code>Number()</code> before adding gives 5.</p>
+    <button type="button" id="start-addition">Enter two numbers</button>
+    <div role="status">
+        <p id="addition-status">Ready.</p>
+        <dl>
+            <dt>As text</dt><dd id="string-value">—</dd>
+            <dt>As numbers</dt><dd id="number-value">—</dd>
+        </dl>
+    </div>
+    <script>
+        const statusText = document.getElementById("addition-status");
+        const stringValue = document.getElementById("string-value");
+        const numberValue = document.getElementById("number-value");
+        const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+        function readNumber(message) {
+            const response = prompt(message);
+            if (response === null) {
+                statusText.textContent = "Addition canceled.";
+                return null;
+            }
+            const text = response.trim();
+            const value = Number(text);
+            if (!decimal.test(text) || !Number.isFinite(value)) {
+                statusText.textContent = "Enter a valid finite number.";
+                return null;
+            }
+            return { text, value };
+        }
+
+        document.getElementById("start-addition").addEventListener("click", () => {
+            stringValue.textContent = "—";
+            numberValue.textContent = "—";
+
+            const first = readNumber("Enter the first number:");
+            if (first === null) return;
+            const second = readNumber("Enter the second number:");
+            if (second === null) return;
+
+            const sum = first.value + second.value;
+            if (!Number.isFinite(sum)) {
+                statusText.textContent = "The sum is outside the supported number range.";
+                return;
+            }
+
+            stringValue.textContent = JSON.stringify(first.text + second.text);
+            numberValue.textContent = String(sum);
+            statusText.textContent = "Both results use the same entries.";
+        });
+    </script>
 </body>
 </html>
