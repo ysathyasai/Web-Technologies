@@ -1,38 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <title>Operations</title>
-    <script>
-        var opr1 = parseInt(prompt("Enter the first number: "));
-        var opr2 = parseInt(prompt("Enter the second number: "));
-        function f() {
-        var opt = prompt("Enter the operatios you want to perform: ");
-        switch (opt) {
-            case '+':
-                var opr = opr1 + opr2;
-                alert("Sum of the given 2 numbers is "+ opr);
-                break;
-            case '-':
-                var opr = opr1 - opr2;
-                alert("Difference between the given 2 numbers is "+ opr);
-                break;
-            case '*':
-                var opr = opr1 * opr2;
-                alert("Multiplcation of the given 2 numbers is "+ opr);
-                break;
-            case '/':
-                var opr = opr1 / opr2;
-                alert("Division of the given 2 numbers is "+ opr);
-                break;
-                default:
-                    alert("Enter valid option");
-                    f();
-        }
-      }
-      f();
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arithmetic with switch</title>
 </head>
 <body>
-    
+  <main>
+    <h1>Arithmetic with <code>switch</code></h1>
+    <p>Use the same two operands, 12 and 4, to see how the operator picks one <code>case</code>. Any other symbol goes to <code>default</code>. Cancel leaves the example idle.</p>
+    <button id="choose-operator" type="button">Choose an operator</button>
+    <p id="operation-result" role="status">No operator chosen yet.</p>
+    <p><a href="index.html">Back to the practice index</a></p>
+  </main>
+  <script type="module">
+    import { describeOperation } from './switch-operations.js';
+    const result = document.querySelector('#operation-result');
+    document.querySelector('#choose-operator').addEventListener('click', () => {
+      result.textContent = describeOperation(window.prompt('Choose +, -, * or /'));
+    });
+  </script>
 </body>
 </html>
