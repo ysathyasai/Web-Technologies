@@ -1,0 +1,5 @@
+:root { color-scheme: light dark; }
+body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; }
+.preview { border: 0.15rem solid currentColor; border-radius: 0.5rem; padding: 1rem; }
+.preview.is-highlighted { border-color: Highlight; outline: 0.15rem solid Highlight; outline-offset: 0.2rem; }
+button { font: inherit; padding: 0.4em 0.7em; }
