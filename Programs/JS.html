@@ -1,14 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <title>HellO</title>
-    <script language="javascript" type="text/javascript">
-        document.write("<h1>HellO guys!</h1>");
-     </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inline JavaScript</title>
 </head>
 <body>
-    <script language="javascript" type="text/javascript">
-        document.write("<h1>HellO guys!</h1>");
-     </script>
+  <main>
+    <h1>Inline JavaScript</h1>
+    <p>The script runs after the heading below exists. It changes the heading’s <code>textContent</code> instead of writing a second heading into the document.</p>
+    <h2 id="greeting">JavaScript has not run yet.</h2>
+    <p><a href="index.html">Back to the practice index</a></p>
+  </main>
+  <script>
+    const greeting = document.querySelector('#greeting');
+    greeting.textContent = 'Hello from inline JavaScript!';
+  </script>
 </body>
 </html>
