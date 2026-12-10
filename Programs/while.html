@@ -1,16 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>
-        var i = parseInt(prompt("Enter a Number: "));
-        while (i >= 1){
-            document.write(i);
-            i++;
-        }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>While Loop Countdown</title>
 </head>
 <body>
-    
+    <h1>While Loop Countdown</h1>
+    <p>Start between 1 and 100. Each pass displays the current number, then subtracts one.
+        The loop stops once the number is below 1.</p>
+    <form id="countdown-form" novalidate>
+        <label for="count-start">Starting integer (1 to 100):</label>
+        <input id="count-start" type="number" min="1" max="100" step="1" value="5">
+        <button type="submit">Count down</button>
+    </form>
+    <p><output id="countdown-result" for="count-start" role="status"></output></p>
+
+    <script>
+        function countDown(rawValue) {
+            const text = rawValue.trim();
+            const start = Number(text);
+            if (!/^\d+$/.test(text) || !Number.isInteger(start) || start < 1 || start > 100) {
+                return "Enter a whole number from 1 to 100.";
+            }
+
+            const values = [];
+            let current = start;
+            while (current >= 1) {
+                values.push(current);
+                current -= 1;
+            }
+            return values.join(", ");
+        }
+
+        document.getElementById("countdown-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            document.getElementById("countdown-result").textContent =
+                countDown(document.getElementById("count-start").value);
+        });
+    </script>
 </body>
 </html>
