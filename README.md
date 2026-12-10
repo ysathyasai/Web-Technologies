@@ -6,6 +6,8 @@ A curated collection of teaching and demo files for the ECET Web Technologies co
 
 This README gives a complete overview of the repository, how to run the examples, what each file/folder is for, and tips for instructors and students.
 
+[Browse the static practice programs](Programs/index.html) for self-contained HTML and JavaScript lessons that do not need PHP.
+
 ---
 
 ## Table of Contents
