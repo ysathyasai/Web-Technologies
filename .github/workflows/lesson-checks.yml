@@ -24,9 +24,11 @@ jobs:
             /Programs/prime.html
             /Programs/palindrome.html
             /Programs/even_odd.html
+            /Programs/Calculator.html
             /tests/prime.test.mjs
             /tests/palindrome.test.mjs
             /tests/even-odd.test.mjs
+            /tests/calculator.test.mjs
       - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
         with:
           node-version: 22
@@ -38,4 +40,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test ! -e Database.php && test ! -e index.php && test ! -e Programs/PHP
       - name: Run JavaScript lesson regressions
-        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs
+        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs tests/calculator.test.mjs
