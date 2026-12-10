@@ -1,35 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculator</title>
-    <script>
-            
-        function add(a, b) {
-            alert(a + b);
-        }
-
-        function diff(a, b) {
-            alert(a - b);
-        }
-
-        function mul(a, b) {
-            alert(a * b);
-        }
-
-        function div(a, b) {
-            alert(a / b);
-        }
-    </script>
 </head>
-<body align="center" style="background-color:orange;">
-    <h2 align ="center">Welcome to Calculator</h2>
-    Enter first number: &nbsp &nbsp &nbsp <input type="number" id="a">
-    <br><br>
-    Enter second number: <input type="number" id="b" >
-    <br><br>
-    <button onclick="add(Number(a.value), Number(b.value))">Add</button>
-    <button onclick="diff(Number(a.value), Number(b.value))">Subtract</button>
-    <button onclick="mul(Number(a.value), Number(b.value))">Multiply</button>
-    <button onclick="div(Number(a.value), Number(b.value))">Divide</button>
+<body>
+    <h1>Calculator</h1>
+    <p>Enter two numbers and choose an operation. This example uses JavaScript number arithmetic.</p>
+    <form id="calculator-form" novalidate>
+        <p><label for="first-number">First number:</label> <input id="first-number" type="number" step="any"></p>
+        <p><label for="second-number">Second number:</label> <input id="second-number" type="number" step="any"></p>
+        <p><label for="operation">Operation:</label>
+            <select id="operation">
+                <option value="add">Add</option>
+                <option value="subtract">Subtract</option>
+                <option value="multiply">Multiply</option>
+                <option value="divide">Divide</option>
+            </select>
+        </p>
+        <button type="submit">Calculate</button>
+    </form>
+    <p id="calculator-result" role="status"></p>
+    <script>
+        function calculate(firstText, secondText, operation) {
+            if (firstText.trim() === "" || secondText.trim() === "") {
+                return "Enter both numbers.";
+            }
+            const first = Number(firstText);
+            const second = Number(secondText);
+            if (!Number.isFinite(first) || !Number.isFinite(second)) {
+                return "Enter valid finite numbers.";
+            }
+
+            let result;
+            switch (operation) {
+                case "add":
+                    result = first + second;
+                    break;
+                case "subtract":
+                    result = first - second;
+                    break;
+                case "multiply":
+                    result = first * second;
+                    break;
+                case "divide":
+                    if (second === 0) {
+                        return "Cannot divide by zero.";
+                    }
+                    result = first / second;
+                    break;
+                default:
+                    return "Choose an operation.";
+            }
+            return Number.isFinite(result) ? "Result: " + result : "The result is outside the supported number range.";
+        }
+
+        document.getElementById("calculator-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const first = document.getElementById("first-number");
+            const second = document.getElementById("second-number");
+            const operation = document.getElementById("operation");
+            document.getElementById("calculator-result").textContent =
+                calculate(first.value, second.value, operation.value);
+        });
+    </script>
 </body>
 </html>
