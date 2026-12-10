@@ -7,6 +7,37 @@
 
 <h1>JavaScript – COMPLETE ECET Coverage (One File)</h1>
 
+<section id="escape-characters" aria-labelledby="escape-heading">
+    <h2 id="escape-heading">1. Escape Characters</h2>
+    <p>In source code, a backslash starts an escape. The output below preserves the line break and tab in a preformatted block.</p>
+
+    <h3>Newline <code>\n</code></h3>
+    <p>JavaScript source: <code id="newline-source">"Line 1\nLine 2"</code></p>
+    <pre><code id="newline-output">Line 1
+Line 2</code></pre>
+
+    <h3>Tab <code>\t</code></h3>
+    <p>JavaScript source: <code id="tab-source">"A\tB"</code></p>
+    <pre><code id="tab-output">A	B</code></pre>
+
+    <h3>Quotes and backslashes</h3>
+    <ul>
+        <li><code>\'</code> represents a single quote.</li>
+        <li><code>\"</code> represents a double quote.</li>
+        <li><code>\\</code> represents a backslash.</li>
+    </ul>
+
+    <h3>Control characters</h3>
+    <p>These have code points but no visible glyph. An HTML page does not act like a terminal when displaying them.</p>
+    <ul>
+        <li><code>\b</code>: backspace (U+0008)</li>
+        <li><code>\f</code>: form feed (U+000C)</li>
+        <li><code>\r</code>: carriage return (U+000D)</li>
+        <li><code>\v</code>: vertical tab (U+000B)</li>
+        <li><code>\0</code>: null character (U+0000)</li>
+    </ul>
+</section>
+
 <script>
 /* =====================================================
    0. COMMENTS
@@ -16,26 +47,6 @@
 /*
    Multi-line comment
 */
-
-/* =====================================================
-   1. ESCAPE CHARACTERS (FULL LIST)
-===================================================== */
-document.write("<h2>1. Escape Characters</h2>");
-
-document.write("Newline literal: \\n<br>");
-document.write("Rendered newline:<br>Line1\nLine2<br><br>");
-
-document.write("Tab literal: \\t<br>");
-document.write("Rendered tab: A\tB<br><br>");
-
-document.write("Backspace \\b : A\bB<br>");
-document.write("Form feed \\f : A\fB<br>");
-document.write("Carriage return \\r : Hello\rHi<br>");
-document.write("Vertical tab \\v : A\vB<br>");
-document.write("Null char \\0 : A\0B<br>");
-document.write("Single quote \\'<br>");
-document.write("Double quote \\\"<br>");
-document.write("Backslash \\\\<br>");
 
 /* =====================================================
    2. STRINGS – ALL COMMON METHODS
