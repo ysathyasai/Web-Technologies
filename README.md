@@ -6,7 +6,7 @@ A curated collection of teaching and demo files for the ECET Web Technologies co
 
 This README gives a complete overview of the repository, how to run the examples, what each file/folder is for, and tips for instructors and students.
 
-[Browse the static practice programs](Programs/index.html) for self-contained HTML and JavaScript lessons that do not need PHP.
+[Browse the static practice programs](Programs/index.html) for 18 HTML and JavaScript lessons grouped by topic. No account, PHP server or database is required for the practice index. To use the module-based examples locally, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/Programs/`.
 
 ---
 

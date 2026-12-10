@@ -1,5 +1,5 @@
 import { deepEqual, equal, match, ok } from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 
 const indexUrl = new URL("../Programs/index.html", import.meta.url);
@@ -8,26 +8,80 @@ const readmeUrl = new URL("../README.md", import.meta.url);
 const catalog = readFileSync(indexUrl, "utf8");
 const master = readFileSync(masterUrl, "utf8");
 const readme = readFileSync(readmeUrl, "utf8");
-const links = [...catalog.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-const lessons = [
-    "Calculator.html", "Date_func.html", "arrays.html", "even_odd.html",
-    "palindrome.html", "prime.html", "select_tab.html", "submit_reset.html", "switch.html",
+const links = [...catalog.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/gi)];
+const groups = [
+    [
+        "Numbers and decisions",
+        [
+            "prime.html",
+            "even_odd.html",
+            "Calculator.html",
+            "switch.html",
+            "operators_switch.html",
+            "age_to_vote.html"
+        ]
+    ],
+    [
+        "Loops",
+        [
+            "for.html",
+            "while.html"
+        ]
+    ],
+    [
+        "Text, arrays and time",
+        [
+            "palindrome.html",
+            "arrays.html",
+            "Date_func.html",
+            "prompt_addition.html",
+            "../JavaScript-2.html#escape-characters"
+        ]
+    ],
+    [
+        "Forms and controls",
+        [
+            "select_tab.html",
+            "submit_reset.html",
+            "Submit_button.html"
+        ]
+    ],
+    [
+        "Scripts and styles",
+        [
+            "JS.html",
+            "External_linking.html"
+        ]
+    ]
 ];
 
-test("program index lists exactly the nine static lessons", () => {
-    match(catalog, /<h1>Web Technologies Practice Programs<\/h1>/);
-    const paths = links.map(([, path]) => path).filter((path) => path !== "../index.html");
-    deepEqual(paths.sort(), [...lessons].sort());
+test("program index lists eighteen static lessons grouped by topic", () => {
+    match(catalog, /<h1>Web Technologies Practice Programs<\/h1>/i);
+    const actual = [...catalog.matchAll(/<h2>([^<]+)<\/h2>\s*<ul>([\s\S]*?)<\/ul>/gi)]
+        .map(([, heading, content]) => [heading, [...content.matchAll(/href="([^"]+)"/g)].map(([, href]) => href)]);
+    deepEqual(actual, groups);
+    equal(links.length, 19);
 });
 
-test("program index links resolve to their actual checked-out lesson files", () => {
-    for (const [, path, label] of links) {
-        if (path === "../index.html") continue;
-        match(path, /^[A-Za-z_]+\.html$/);
+test("program index checks exact filenames and the escape section anchor", () => {
+    for (const [, location, label] of links) {
+        if (location === "../index.html") continue;
+        const [path, fragment] = location.split("#");
+        if (path.startsWith("../")) {
+            equal(path, "../JavaScript-2.html");
+            equal(fragment, "escape-characters");
+        } else {
+            match(path, /^[A-Za-z_]+\.html$/);
+            equal(fragment, undefined);
+        }
+        const target = new URL(path, indexUrl);
+        const directory = new URL(".", target);
+        ok(readdirSync(directory).includes(path.split("/").at(-1)), "Case-exact file: " + path);
         ok(label.trim().length > 4);
-        const source = readFileSync(new URL(path, indexUrl), "utf8");
+        const source = readFileSync(target, "utf8");
         match(source, /<!DOCTYPE html>/i);
         match(source, /<title>[^<]+<\/title>/i);
+        if (fragment) match(source, /<section id="escape-characters"(?:\s|>)/i);
     }
 });
 
@@ -39,7 +93,7 @@ test("program index links back to the HTML master page", () => {
 });
 
 test("program index is discoverable from both the master page and the README", () => {
-    const link = master.match(/<a href="(Programs\/index\.html)">Browse the static practice programs<\/a>/);
+    const link = master.match(/<a href="(Programs\/index\.html)">Browse the static practice programs<\/a>/i);
     const docs = readme.match(/\[Browse the static practice programs\]\((Programs\/index\.html)\)/);
     ok(link);
     ok(docs);
