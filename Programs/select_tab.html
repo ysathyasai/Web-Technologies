@@ -1,31 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Login Page</title>
-    <script type="text/javascript">
-        function f1() {
-            var name = document.getElementById("name").value;
-            var pswd = document.getElementById("pswd").value;
-
-            if (name === "Admin" && pswd === "1234") {
-                alert("Successful");
-            } else {
-                alert("Invalid");
-            }
-        }
-        function f2() {
-            alert("Cleared the entered data.")
-        }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Select Dropdown Example</title>
 </head>
-<body style="background-color: black; color: white; text-align: center;">
-    <h1>Login form</h1>
-    <form onsubmit="f1()" onreset="f2()">
-        Enter Username: <input type="text" id="name"><br><br>
-        Enter Password: <input type="password" id="pswd"><br><br>
-        <input type="submit" value="Submit">
-        <input type="reset" value="Reset">
-    </form>
+<body>
+    <h1>Select Dropdown Example</h1>
+    <p>Choose a lesson to see the visible option label and its separate value.</p>
+    <label for="lesson-select">Lesson:</label>
+    <select id="lesson-select">
+        <option value="">Choose a lesson</option>
+        <option value="html">HTML structure</option>
+        <option value="css">CSS styling</option>
+        <option value="javascript">JavaScript behavior</option>
+    </select>
+    <button id="clear-selection" type="button">Clear selection</button>
+    <p id="selection-result" role="status"></p>
+
+    <script>
+        const picker = document.getElementById("lesson-select");
+        const result = document.getElementById("selection-result");
+
+        function showSelection() {
+            const option = picker.selectedOptions[0];
+            result.textContent = option && option.value
+                ? "Selected: " + option.textContent + " (value: " + option.value + ")."
+                : "No lesson selected.";
+        }
+
+        picker.addEventListener("change", showSelection);
+        document.getElementById("clear-selection").addEventListener("click", () => {
+            picker.value = "";
+            showSelection();
+        });
+        showSelection();
+    </script>
 </body>
 </html>

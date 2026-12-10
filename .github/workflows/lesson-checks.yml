@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /Programs/select_tab.html
+            /tests/select.test.mjs
             /Programs/prime.html
             /Programs/palindrome.html
             /Programs/even_odd.html
@@ -42,4 +44,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test ! -e Database.php && test ! -e index.php && test ! -e Programs/PHP
       - name: Run JavaScript lesson regressions
-        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs tests/calculator.test.mjs tests/array-methods.test.mjs
+        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs tests/calculator.test.mjs tests/array-methods.test.mjs tests/select.test.mjs
