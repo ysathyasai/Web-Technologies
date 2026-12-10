@@ -1,24 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>
-        var arr = [10,20,670,40,50];
-        alert("length "+arr.length);
-        arr.push(60);
-        alert("push "+arr);
-        alert("pop "+arr.pop());
-        alert("reverse "+arr.reverse());
-        alert("sort "+arr.sort());
-        alert("indexOf "+arr.indexOf(50));
-        alert("includes "+arr.includes(30));
-        alert("slice "+arr.slice(2,4));
-        alert("shift "+arr.shift());
-        alert("shift "+arr);
-        alert("unshift "+arr.unshift(30));
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Array Methods</title>
 </head>
 <body>
-    
+    <h1>JavaScript Array Methods</h1>
+    <p>Each row shows what an operation returns and what remains in the original array.</p>
+    <p>Plain <code>sort()</code> compares values as strings, so <code>100</code> comes before <code>2</code>.
+        Use <code>sort((a, b) =&gt; a - b)</code> to sort numbers in ascending order.</p>
+    <table>
+        <caption>Array operations, in order</caption>
+        <thead>
+            <tr><th scope="col">Operation</th><th scope="col">Returned value</th><th scope="col">Original array after</th></tr>
+        </thead>
+        <tbody id="array-steps"></tbody>
+    </table>
+    <script>
+        const values = [10, 2, 100, 40, 50];
+        const steps = document.getElementById("array-steps");
+
+        function showStep(operation, returned) {
+            const row = document.createElement("tr");
+            for (const text of [operation, JSON.stringify(returned), JSON.stringify(values)]) {
+                const cell = document.createElement("td");
+                cell.textContent = text;
+                row.append(cell);
+            }
+            steps.append(row);
+        }
+
+        showStep("length", values.length);
+        showStep("push(60)", values.push(60));
+        showStep("pop()", values.pop());
+        showStep("reverse()", values.reverse());
+        // Sort a copy first so the lexical example does not reorder the original.
+        showStep("[...values].sort()", [...values].sort());
+        showStep("sort((a, b) => a - b)", values.sort((a, b) => a - b));
+        showStep("indexOf(50)", values.indexOf(50));
+        showStep("includes(30)", values.includes(30));
+        showStep("slice(1, 3)", values.slice(1, 3));
+        showStep("shift()", values.shift());
+        showStep("unshift(30)", values.unshift(30));
+    </script>
 </body>
 </html>
