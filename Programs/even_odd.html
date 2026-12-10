@@ -1,15 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>a
-        var a = Number(prompt("Enter a number:"));
-        if (a%2==0)
-            document.write("Even");
-        if (a%2==1)
-            document.write("Odd");
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Even or Odd Integer</title>
 </head>
 <body>
+    <h1>Even or Odd Integer</h1>
+    <p>Divide an integer by two. If the remainder is zero, it is even; otherwise, it is odd.</p>
+    <form id="parity-form">
+        <label for="parity-input">Integer, for example -3, 0, or 12:</label>
+        <input id="parity-input" type="text" maxlength="24">
+        <button type="submit">Check</button>
+    </form>
+    <p id="parity-result" role="status"></p>
+    <script>
+        function classifyParity(input) {
+            const text = input.trim();
+            if (!/^[+-]?\d+$/.test(text)) {
+                return "Enter an integer written as digits.";
+            }
+
+            const number = Number(text);
+            if (!Number.isSafeInteger(number)) {
+                return "Enter an integer within JavaScript's safe integer range.";
+            }
+
+            return number % 2 === 0 ? "Even." : "Odd.";
+        }
+
+        document.getElementById("parity-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const input = document.getElementById("parity-input");
+            document.getElementById("parity-result").textContent = classifyParity(input.value);
+        });
+    </script>
 </body>
 </html>
