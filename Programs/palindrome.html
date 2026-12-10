@@ -1,25 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>
-        var count = 0;
-        var num = Number(prompt("Enter a number:"));
-        function isPrime(num) {
-        if (num == 1)
-            alert("Neither Prime nor composite");
-          for (i = 2; i <= num-1 ; i++) {
-            if (num % i === 0) 
-            count ++;
-          }
-        }
-        isPrime(num);
-                if (count == 0 && num != 1)
-            alert("Prime");
-        else if (num != 1)
-            alert("Composite");
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Palindrome Checker</title>
 </head>
 <body>
+    <h1>Palindrome Checker</h1>
+    <p>A palindrome reads the same from either end. Capitalization, spaces, and punctuation do not count.</p>
+    <form id="palindrome-form">
+        <label for="palindrome-input">Word or phrase:</label>
+        <input id="palindrome-input" type="text" maxlength="500">
+        <button type="submit">Check</button>
+    </form>
+    <p id="palindrome-result" role="status"></p>
+    <script>
+        const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+        const lettersOrNumbers = /[\p{L}\p{N}]/u;
+
+        function classifyPalindrome(value) {
+            // Keep combined letters intact, including letters with accents or vowel signs.
+            const normalized = value.toLowerCase().normalize("NFC");
+            const characters = Array.from(segmenter.segment(normalized), ({ segment }) => segment)
+                .filter((character) => lettersOrNumbers.test(character));
+
+            if (characters.length === 0) {
+                return "Enter at least one letter or number.";
+            }
+
+            // Compare one pair at a time, moving from the outside toward the middle.
+            for (let left = 0, right = characters.length - 1; left < right; left += 1, right -= 1) {
+                if (characters[left] !== characters[right]) {
+                    return "Not a palindrome.";
+                }
+            }
+            return "Palindrome.";
+        }
+
+        document.getElementById("palindrome-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const input = document.getElementById("palindrome-input");
+            document.getElementById("palindrome-result").textContent = classifyPalindrome(input.value);
+        });
+    </script>
 </body>
 </html>
