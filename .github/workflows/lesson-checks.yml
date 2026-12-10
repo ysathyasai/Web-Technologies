@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /Programs/JS.html
+            /tests/inline-script.test.mjs
             /Programs/Submit_button.html
             /tests/submit-navigation.test.mjs
             /Programs/HellO.html
@@ -71,4 +73,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test ! -e Database.php && test ! -e index.php && test ! -e Programs/PHP
       - name: Run JavaScript lesson regressions
-        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs tests/calculator.test.mjs tests/array-methods.test.mjs tests/select.test.mjs tests/form-events.test.mjs tests/switch-weekday.test.mjs tests/date-greeting.test.mjs tests/program-index.test.mjs tests/while-countdown.test.mjs tests/external-assets.test.mjs tests/for-multiples.test.mjs tests/prompt-addition.test.mjs tests/age-threshold.test.mjs tests/escape-characters.test.mjs tests/submit-navigation.test.mjs
+        run: node --test --test-reporter=tap tests/prime.test.mjs tests/palindrome.test.mjs tests/even-odd.test.mjs tests/calculator.test.mjs tests/array-methods.test.mjs tests/select.test.mjs tests/form-events.test.mjs tests/switch-weekday.test.mjs tests/date-greeting.test.mjs tests/program-index.test.mjs tests/while-countdown.test.mjs tests/external-assets.test.mjs tests/for-multiples.test.mjs tests/prompt-addition.test.mjs tests/age-threshold.test.mjs tests/escape-characters.test.mjs tests/submit-navigation.test.mjs tests/inline-script.test.mjs
