@@ -1,55 +1,38 @@
-9<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Page title</title>
-    <script>
-        var pin = parseInt(prompt("Enter the pin: "));
-        function bank(pin) {
-        if (pin == 1234){
-        var balance = 99999;
-        while (1) {
-        var opt = parseInt(prompt("==========Imaadh ATM Center==========\nEnter the option:\n1.Withdraw\n2.Deposit\n3.Balance\n4.Exit"));
-        switch (opt) {
-            case 1:
-                var withdraw = parseInt(prompt("Enter withdraw Amount: "));
-                if (withdraw <= balance) {
-                balance = Number(balance) - Number(withdraw);
-                    prompt("Take the cash ₹"+ withdraw+" Current balance:"+ balance);
-                }
-                else {
-                    prompt("Insufficient Balance");
-                }
-                break;
-            case 2:
-                var depositamt = prompt("Enter deposit Amount: ");
-                if (depositamt > 0) {
-                    balance = Number(balance) + Number(depositamt);
-                    prompt("Amount Deposited ₹"+ depositamt+" Current balance:"+ balance);
-                }
-                else {
-                    prompt("Enter a valid number");
-                }
-                break;
-             case 3:
-                 prompt("You're current balance: "+ balance);
-                 break;
-             case 4:
-                 running = false;
-             default:
-                 var opt = alert("Enter correct Option ");
-                 running = false;
-                 exit;
-        }
-      }
-     }
-     else {
-         var pin = parseInt(prompt("Enter correct PIN: "));
-         function bank(pin);
-         }
-   }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weekdays with Switch</title>
 </head>
 <body>
-    
+    <h1>Weekdays with <code>switch</code></h1>
+    <p>Enter 1 for Monday through 7 for Sunday. A matching case returns the day, and the default handles other input.</p>
+    <form id="day-form" novalidate>
+        <label for="day-number">Day number (1 to 7):</label>
+        <input id="day-number" type="number" min="1" max="7" step="1">
+        <button type="submit">Find weekday</button>
+    </form>
+    <p id="day-result" role="status"></p>
+    <script>
+        function weekday(input) {
+            switch (input.trim()) {
+                case "1": return "Monday";
+                case "2": return "Tuesday";
+                case "3": return "Wednesday";
+                case "4": return "Thursday";
+                case "5": return "Friday";
+                case "6": return "Saturday";
+                case "7": return "Sunday";
+                default: return "Enter a whole number from 1 to 7.";
+            }
+        }
+
+        document.getElementById("day-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            document.getElementById("day-result").textContent =
+                weekday(document.getElementById("day-number").value);
+        });
+    </script>
 </body>
 </html>
