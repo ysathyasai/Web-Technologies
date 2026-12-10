@@ -1,22 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Time Greeting</title>
 </head>
 <body>
-    <script>
-    var i = new Date();
-    var time = i.getHours();
+    <h1>Local Time Greeting</h1>
+    <p>The example starts with your device's local time. Change the time to try a boundary.</p>
+    <ul>
+        <li>05:00 to 11:59: Good morning</li>
+        <li>12:00 to 16:59: Good afternoon</li>
+        <li>17:00 to 20:59: Good evening</li>
+        <li>21:00 to 04:59: Good night</li>
+    </ul>
+    <label for="greeting-time">Local time:</label>
+    <input id="greeting-time" type="time" step="60">
+    <button type="button" id="use-current-time">Use current time</button>
+    <p id="greeting-result" role="status"></p>
 
-    if (time >= 5 && time < 12) {
-        alert("Good morning");
-    } else if (time >= 12 && time < 17) {
-        alert("Good afternoon");
-    } else if (time >= 17 && time < 21) {
-        alert("Good evening");
-    } else {
-        alert("Good night");
-    }
+    <script>
+        const clock = document.getElementById("greeting-time");
+        const result = document.getElementById("greeting-result");
+
+        function greetingForHour(hour) {
+            if (hour < 5 || hour >= 21) return "Good night";
+            if (hour < 12) return "Good morning";
+            if (hour < 17) return "Good afternoon";
+            return "Good evening";
+        }
+
+        function showGreeting() {
+            const time = clock.value;
+            if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+                result.textContent = "Choose a valid time.";
+                return;
+            }
+            result.textContent = time + ": " + greetingForHour(Number(time.slice(0, 2))) + ".";
+        }
+
+        function useCurrentTime() {
+            const now = new Date();
+            const hour = String(now.getHours()).padStart(2, "0");
+            const minute = String(now.getMinutes()).padStart(2, "0");
+            clock.value = hour + ":" + minute;
+            showGreeting();
+        }
+
+        clock.addEventListener("input", showGreeting);
+        document.getElementById("use-current-time").addEventListener("click", useCurrentTime);
+        useCurrentTime();
     </script>
 </body>
 </html>
